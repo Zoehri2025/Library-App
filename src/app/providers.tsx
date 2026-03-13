@@ -4,6 +4,7 @@ import { Provider as ReduxProvider } from "react-redux";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 import { store } from "@/store/store";
+import { AuthHydration } from "@/components/auth/AuthHydration";
 
 interface ProvidersProps {
   children: React.ReactNode;
@@ -24,7 +25,9 @@ export function Providers({ children }: ProvidersProps) {
 
   return (
     <ReduxProvider store={store}>
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+      <QueryClientProvider client={queryClient}>
+        <AuthHydration>{children}</AuthHydration>
+      </QueryClientProvider>
     </ReduxProvider>
   );
 }
